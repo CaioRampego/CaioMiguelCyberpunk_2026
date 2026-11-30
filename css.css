@@ -1,0 +1,277 @@
+/* ========== UNIVERSAL (todas as páginas) ========== */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html{
+    height: 100vh;
+}
+
+body{
+    background-color: #fdfd00;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: rgb(253, 253, 253);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+a{
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+}
+
+a:hover,
+a.active{
+    color: #fdfd00;
+}
+
+li{
+    padding: 10px;
+}
+
+header{
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+ul{
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+    align-items: center;
+    justify-content: center;
+}
+
+main{
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 40px 5% 0 5%;
+}
+
+/* só a página Anime usa: dá altura para poder rolar e trocar a imagem */
+.main-anime{
+    min-height: 200vh;
+}
+
+.destaque{
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1.4;
+    max-width: 600px;
+    margin: 0 auto 15px 0;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    color: #fff;
+}
+
+.destaquecenter{
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1.4;
+    max-width: 600px;
+    margin: 0 auto 15px auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    color: #fff;
+}
+
+.subtext{
+    font-size: 1.6rem;
+    line-height: 1.4;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 15px auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    color: #fff;
+    text-align: center;
+}
+
+footer{
+    width: 100%;
+    text-align: center;
+    padding: 5px;
+}
+
+/* ========== FUNDO DE CADA PÁGINA (classe no <body>) ========== */
+.fundo-home{
+    background-image: url(img/back_home.jpg);
+}
+
+.fundo-index{
+    background-image: url(img/back_index.jpg);
+}
+
+.fundo-rpg{
+    background-image: url(img/back_rpg.jpg);
+    background-size: cover;      /* preenche a tela sem faixas amarelas */
+}
+
+/* ========== FUNDO QUE TROCA AO ROLAR (página Anime) ========== */
+#fundo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    background-image: url(img/anime.jpg);
+    background-size: contain;    /* mostra a imagem inteira, sem esticar */
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+#aviso{
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    transition: opacity 0.4s ease;
+    z-index: 5;
+}
+
+#aviso.escondido{
+    opacity: 0;
+}
+
+.seta{
+    display: block;
+    font-size: 2rem;
+    animation: pular 1s infinite;
+}
+
+@keyframes pular{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(8px); }
+}
+
+.parte-baixo{
+    margin-top: 100vh;
+}
+
+/* ========== TRÊS CAIXAS LADO A LADO ========== */
+.trio{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.caixa{
+    width: 30%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    color: #fff;
+}
+
+@media (max-width: 900px){
+    .trio{
+        flex-direction: column;
+    }
+    .caixa{
+        width: 100%;
+    }
+}
+
+/* ========== CAPA DO RPG ========== */
+.capa{
+    display: block;
+    width: 400px;
+    max-width: 100%;
+    height: auto;                /* mantém a proporção, sem esticar */
+    margin: 0 0 0 auto;          /* joga a capa para a direita */
+    border-radius: 8px;
+}
+.titulo-contato{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.formulario{
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: rgba(0, 0, 0, 0.75);
+    border-radius: 8px;
+}
+
+.formulario label{
+    display: block;
+    margin: 12px 0 5px 0;
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea{
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #fdfd00;
+    border-radius: 6px;
+    background-color: #111;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.formulario textarea{
+    resize: none;            /* impede de esticar a caixa */
+}
+
+.botoes{
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.botoes button{
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botoes button[type="submit"]{
+    background-color: #fdfd00;
+    color: #000;
+}
+
+.botoes button[type="reset"]{
+    background-color: #444;
+    color: #fff;
+}
+
+#resposta{
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    color: #fdfd00;
+}
